@@ -9,9 +9,9 @@ import './index.css';
 
 // Generate the properly typed networkConfig for Sui
 const { networkConfig } = createNetworkConfig({
-  mainnet: {
-    url: getJsonRpcFullnodeUrl('mainnet'),
-    network: 'mainnet',
+  testnet: {
+    url: getJsonRpcFullnodeUrl('testnet'),
+    network: 'testnet',
   },
 });
 
@@ -20,7 +20,7 @@ const queryClient = new QueryClient();
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <SuiClientProvider networks={networkConfig} defaultNetwork="mainnet">
+      <SuiClientProvider networks={networkConfig} defaultNetwork="testnet">
         <WalletProvider>
           <App />
         </WalletProvider>
